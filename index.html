@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>オセロ (Reversi) - Web</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>オセロ (Reversi)</h1>
+    <section class="controls">
+      <div class="score">黒: <span id="black-score">2</span> — 白: <span id="white-score">2</span></div>
+      <div class="turn">手番: <span id="turn">黒</span></div>
+      <label>モード:
+        <select id="mode">
+          <option value="pvp">2人プレイ</option>
+          <option value="pvc">CPUと対戦</option>
+        </select>
+      </label>
+      <label id="cpuColorLabel" style="display:none">CPU: 
+        <select id="cpuColor">
+          <option value="white">白</option>
+          <option value="black">黒</option>
+        </select>
+      </label>
+      <label id="thinkLabel" style="display:none">思考(ms): <input id="thinkTime" type="number" value="1200" min="100" step="100" style="width:90px"/></label>
+      <button id="restart">再開 (Restart)</button>
+      <button id="pass">パス (Pass)</button>
+    </section>
+
+    <section id="board" class="board" aria-label="Othello board"></section>
+    <div id="message" class="message"></div>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
