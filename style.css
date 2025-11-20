@@ -1,0 +1,24 @@
+:root{
+  --board-size: 480px;
+  --cell-size: calc(var(--board-size) / 8);
+  --bg: #2b6a3a;
+}
+*{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,'Hiragino Kaku Gothic ProN',Meiryo, sans-serif;margin:16px;background:#f5f7f9;color:#111}
+main{max-width:780px;margin:0 auto}
+h1{text-align:center}
+.controls{display:flex;gap:12px;align-items:center;justify-content:center;margin-bottom:12px}
+.board{width:var(--board-size);height:var(--board-size);background:var(--bg);display:grid;grid-template-columns:repeat(8,1fr);gap:4px;padding:8px;border-radius:10px;margin:0 auto}
+.cell{width:100%;height:100%;background:transparent;display:flex;align-items:center;justify-content:center;position:relative;border-radius:6px;cursor:pointer}
+.cell::after{content:'';display:block;width:90%;height:90%;border-radius:50%;background:transparent;box-shadow:inset 0 0 0 2px rgba(0,0,0,0.15)}
+.cell.black::after{background:radial-gradient(circle at 35% 30%,#222 0,#111 40%,#000 100%)}
+.cell.white::after{background:radial-gradient(circle at 35% 30%,#fff 0,#e6e6e6 40%,#ccc 100%)}
+.cell.empty:hover{outline:2px solid rgba(255,255,255,0.12)}
+.cell.valid{box-shadow:0 0 0 3px rgba(255,255,255,0.08) inset}
+.message{text-align:center;margin-top:12px}
+#restart,#pass{padding:6px 12px;border-radius:6px;border:1px solid #ccc;background:#fff;cursor:pointer}
+#restart:hover,#pass:hover{filter:brightness(0.98)}
+
+@media (max-width:600px){
+  :root{--board-size:320px}
+}
